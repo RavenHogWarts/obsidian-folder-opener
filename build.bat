@@ -43,12 +43,12 @@ if exist *.spec del *.spec
 echo.
 echo [3/4] 构建可执行文件...
 
-echo 正在构建主程序 (open_folder_with_obsidian.exe)...
+echo 正在构建主程序 (open-folder-with-obsidian.exe)...
 if exist src\app-icon.ico (
-    python -m PyInstaller --onefile --windowed --icon=src\app-icon.ico --name=open_folder_with_obsidian src/main.py
+    python -m PyInstaller --onefile --windowed --icon=src\app-icon.ico --name=open-folder-with-obsidian src/main.py
 ) else (
     echo [警告] 未找到src\app-icon.ico图标文件，使用默认图标
-    python -m PyInstaller --onefile --windowed --name=open_folder_with_obsidian src/main.py
+    python -m PyInstaller --onefile --windowed --name=open-folder-with-obsidian src/main.py
 )
 if errorlevel 1 (
     echo [错误] 主程序构建失败
@@ -84,7 +84,7 @@ echo.
 echo 构建时间: %date% %time%
 echo.
 echo 文件说明:
-echo - open_folder_with_obsidian.exe: 主程序，用于打开文件夹
+echo - open-folder-with-obsidian.exe: 主程序，用于打开文件夹
 echo - obsidian_installer.exe: 安装程序，用于设置右键菜单
 echo.
 echo 使用方法:
@@ -101,7 +101,7 @@ echo 构建完成！
 echo ========================================
 echo.
 echo 输出文件位置:
-echo - dist\open_folder_with_obsidian.exe
+echo - dist\open-folder-with-obsidian.exe
 echo - dist\obsidian_installer.exe  
 echo - dist\README.md
 echo.
@@ -109,7 +109,7 @@ echo 下一步: 以管理员身份运行 obsidian_installer.exe 进行安装
 echo.
 
 :: 询问是否打开输出目录
-set /p choice="是否打开输出目录? (y/n): "
+set /p choice="是否打开输出目录? (y/N): "
 if /i "%choice%"=="y" (
     start "" "dist"
 )

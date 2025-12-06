@@ -67,7 +67,7 @@ dist/obsidian_installer.exe
 如需卸载右键菜单功能：
 
 1. 双击运行 `remove_obsidian_context_menu.reg` 文件
-2. 找到Obsidian安装目录，删除目录下的 `open_folder_with_obsidian.exe`
+2. 找到Obsidian安装目录，删除目录下的 `open-folder-with-obsidian.exe`
 
 ## `obsidian-pure-launcher.vbs` 的使用
 
