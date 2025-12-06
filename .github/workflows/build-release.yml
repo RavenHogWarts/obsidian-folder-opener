@@ -36,12 +36,12 @@ jobs:
         
     - name: Build main executable
       run: |
-        Write-Host "正在构建主程序 (open_folder_with_obsidian.exe)..."
+        Write-Host "正在构建主程序 (open-folder-with-obsidian.exe)..."
         if (Test-Path "src\app-icon.ico") {
-          pyinstaller --onefile --windowed --icon=src\app-icon.ico --name=open_folder_with_obsidian src/main.py
+          pyinstaller --onefile --windowed --icon=src\app-icon.ico --name=open-folder-with-obsidian src/main.py
         } else {
           Write-Host "[警告] 未找到src\app-icon.ico图标文件，使用默认图标"
-          pyinstaller --onefile --windowed --name=open_folder_with_obsidian src/main.py
+          pyinstaller --onefile --windowed --name=open-folder-with-obsidian src/main.py
         }
         
     - name: Build installer executable
@@ -74,7 +74,7 @@ jobs:
           "提交: $COMMIT_SHA",
           "",
           "文件说明:",
-          "- open_folder_with_obsidian.exe: 主程序，用于打开文件夹",
+          "- open-folder-with-obsidian.exe: 主程序，用于打开文件夹",
           "- obsidian_installer.exe: 安装程序，用于设置右键菜单",
           "",
           "使用方法:",
@@ -117,7 +117,7 @@ jobs:
           ---
         files: |
           dist/obsidian-folder-opener-*.zip
-          dist/open_folder_with_obsidian.exe
+          dist/open-folder-with-obsidian.exe
           dist/obsidian_installer.exe
           dist/README.md
       env:

@@ -108,38 +108,35 @@ def add_vault_to_config(config, folder_path):
         print(f"[错误] 文件夹不存在: {folder_path}")
         return False
     
-    # 生成vault ID
-    vault_id = generate_vault_id(folder_path)
-    
     # 确保vaults字段存在
     if 'vaults' not in config:
         config['vaults'] = {}
     
-    # 检查是否已经存在相同路径的vault
+    # 首先检查是否已经存在相同路径的vault（使用已有的ID，无论是什么生成策略）
     for existing_id, vault_info in config['vaults'].items():
         if vault_info.get('path') == folder_path:
-            print(f"[信息] 文件夹已存在于配置中: {folder_path}")
-            print(f"[信息] 现有vault ID: {existing_id}")
+            print(f"[信息] 文件夹已存在于Obsidian配置中: {folder_path}")
+            print(f"[信息] 使用现有vault ID: {existing_id}")
             
-            # 重要：为已有vault设置open标志和更新时间戳
+            # 更新时间戳
             current_timestamp = int(time.time() * 1000)  # 毫秒时间戳
-            vault_info['open'] = True
             vault_info['ts'] = current_timestamp
             
             print(f"[成功] 已更新现有vault:")
             print(f"  ID: {existing_id}")
             print(f"  路径: {folder_path}")
             print(f"  时间戳: {current_timestamp}")
-            print(f"  设置为打开状态: True")
             
             return existing_id
+    
+    # 如果不存在，生成新的vault ID
+    vault_id = generate_vault_id(folder_path)
     
     # 添加新的vault
     current_timestamp = int(time.time() * 1000)  # 毫秒时间戳
     config['vaults'][vault_id] = {
         'path': folder_path,
-        'ts': current_timestamp,
-        'open': True
+        'ts': current_timestamp
     }
     
     print(f"[成功] 已添加新vault:")
@@ -231,23 +228,29 @@ def open_folder_with_obsidian(folder_path):
     if config is None:
         return False
     
-    # 清理现有的open标志
-    print("\n2. 清理现有vault的open标志...")
-    config = clean_existing_open_flags(config)
-    
-    # 添加vault到配置
-    print("\n3. 添加文件夹到Obsidian vault列表...")
+    # 添加vault到配置（不设置open标志）
+    print("\n2. 添加文件夹到Obsidian vault列表...")
     vault_id = add_vault_to_config(config, folder_path)
     if not vault_id:
         return False
     
+    # 清理现有的open标志
+    print("\n3. 清理现有vault的open标志...")
+    config = clean_existing_open_flags(config)
+    
+    # 为目标vault设置open标志
+    print(f"\n4. 设置vault {vault_id} 为打开状态...")
+    if vault_id in config['vaults']:
+        config['vaults'][vault_id]['open'] = True
+        print(f"[成功] vault {vault_id} 已设置为打开状态")
+    
     # 写入配置
-    print("\n4. 保存配置...")
+    print("\n5. 保存配置...")
     if not write_obsidian_config(config):
         return False
     
     # 启动Obsidian
-    print("\n5. 启动Obsidian...")
+    print("\n6. 启动Obsidian...")
     if not launch_obsidian():
         return False
     
@@ -261,8 +264,8 @@ def main():
     主函数 - 处理命令行参数
     """
     if len(sys.argv) != 2:
-        print("用法: open_folder_with_obsidian.exe <文件夹路径>")
-        print("示例: open_folder_with_obsidian.exe \"C:\\Users\\Username\\Documents\\MyNotes\"")
+        print("用法: open-folder-with-obsidian.exe <文件夹路径>")
+        print("示例: open-folder-with-obsidian.exe \"C:\\Users\\Username\\Documents\\MyNotes\"")
         print(f"实际收到的参数数量: {len(sys.argv)}")
         print(f"参数列表: {sys.argv}")
         safe_input("按回车键退出...")

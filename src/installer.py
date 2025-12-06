@@ -32,11 +32,11 @@ def find_obsidian_installation():
 
 def select_main_exe():
     """
-    查找open_folder_with_obsidian.exe文件
+    查找open-folder-with-obsidian.exe文件
     """
-    print("正在查找open_folder_with_obsidian.exe文件...")
+    print("正在查找open-folder-with-obsidian.exe文件...")
     
-    exe_filename = "open_folder_with_obsidian.exe"
+    exe_filename = "open-folder-with-obsidian.exe"
     current_dir = os.getcwd()
     exe_path = os.path.join(current_dir, exe_filename)
     
@@ -53,14 +53,14 @@ def select_main_exe():
         return exe_path
     
     # 如果还是找不到，让用户手动选择
-    print("未能在当前目录或上级目录找到open_folder_with_obsidian.exe文件")
+    print("未能在当前目录或上级目录找到open-folder-with-obsidian.exe文件")
     print("请手动选择该文件...")
     
     root = tk.Tk()
     root.withdraw()  # 隐藏主窗口
     
     exe_path = filedialog.askopenfilename(
-        title="选择 open_folder_with_obsidian.exe 文件",
+        title="选择 open-folder-with-obsidian.exe 文件",
         filetypes=[("可执行文件", "*.exe"), ("所有文件", "*.*")],
         initialdir=current_dir
     )
@@ -390,7 +390,7 @@ def main():
     
     print(f"使用Obsidian目录: {obsidian_dir}")
     
-    # 2. 查找open_folder_with_obsidian.exe文件
+    # 2. 查找open-folder-with-obsidian.exe文件
     main_exe_path = select_main_exe()
     if not main_exe_path:
         sys.exit(1)
