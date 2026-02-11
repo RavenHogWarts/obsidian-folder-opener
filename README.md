@@ -69,7 +69,13 @@ dist/obsidian_installer.exe
 1. 双击运行 `remove_obsidian_context_menu.reg` 文件
 2. 找到Obsidian安装目录，删除目录下的 `open-folder-with-obsidian.exe`
 
-## `obsidian-pure-launcher.vbs` 的使用
+## 每次打开库选择
+
+## `Obsidian.url` （推荐，obsidian v1.11.7+ 支持）
+
+1. 将文件放置在 `C:\ProgramData\Microsoft\Windows\Start Menu\Programs` 中
+
+### `obsidian-pure-launcher.vbs` 的使用
 
 1. 使用文本编辑器打开 `obsidian-pure-launcher.vbs` ，修改顶部的变量 `OBSIDIAN_PATH`
 2. 将 `obsidian-pure-launcher.vbs` 复制到 obsidian 的安装路径下
